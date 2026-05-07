@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noor Barbers – Whitechapel, London</title>
+  <meta name="description" content="Premium Muslim barbers in Whitechapel, East London. Book your appointment online or call Aisha our AI receptionist." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --dark: #0D0D0D;
+      --dark-2: #141414;
+      --dark-3: #1C1C1C;
+      --dark-4: #252525;
+      --text: #F5F0E8;
+      --text-muted: #8A8078;
+      --green: #2D5A3D;
+      --green-light: #3A7A52;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 2rem;
+      background: rgba(13,13,13,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.05em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 7rem 1.5rem 4rem;
+      position: relative;
+      overflow: hidden;
+      background: var(--dark);
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      opacity: 0.25;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to bottom, rgba(13,13,13,0.5) 0%, rgba(13,13,13,0.2) 40%, rgba(13,13,13,0.7) 100%),
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 70%);
+      z-index: 1;
+    }
+
+    .hero > *:not(.hero-video):not(.hero-overlay) {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-bismillah {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0.8;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 8vw, 7rem);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span { color: var(--gold); }
+
+    .hero-tagline {
+      font-size: 1rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-divider {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 auto 2.5rem;
+      opacity: 0.5;
+    }
+
+    .hero-desc {
+      max-width: 480px;
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 3rem;
+    }
+
+    /* CTA BUTTON */
+    .call-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--gold);
+      color: var(--dark);
+      border: none;
+      padding: 1rem 2.25rem;
+      border-radius: 4px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      box-shadow: 0 0 30px rgba(201,168,76,0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .call-btn:hover {
+      background: var(--gold-light);
+      box-shadow: 0 0 50px rgba(201,168,76,0.4);
+      transform: translateY(-1px);
+    }
+
+    .call-btn:active { transform: translateY(0); }
+
+    .call-btn.active {
+      background: #c0392b;
+      color: white;
+      box-shadow: 0 0 30px rgba(192,57,43,0.4);
+    }
+
+    .call-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* PULSE RING */
+    .pulse-wrapper {
+      position: relative;
+      display: inline-flex;
+      margin-bottom: 2rem;
+    }
+
+    .pulse-ring {
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      animation: pulse 2s infinite;
+      opacity: 0;
+    }
+
+    .pulse-ring:nth-child(2) { animation-delay: 0.5s; }
+
+    @keyframes pulse {
+      0% { transform: scale(0.9); opacity: 0.6; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+
+    .mic-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--dark-3);
+      border: 2px solid rgba(201,168,76,0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .mic-icon svg {
+      width: 28px;
+      height: 28px;
+      color: var(--gold);
+    }
+
+    /* STATUS */
+    #call-status {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      min-height: 1.2rem;
+      transition: all 0.3s;
+    }
+
+    #call-status.active { color: var(--gold); }
+
+    /* SERVICES */
+    .section {
+      padding: 6rem 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 3rem;
+      line-height: 1.1;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.1);
+    }
+
+    .service-item {
+      background: var(--dark-2);
+      padding: 1.75rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.2s;
+    }
+
+    .service-item:hover { background: var(--dark-3); }
+
+    .service-name {
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .service-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    /* TEAM */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .team-card {
+      background: var(--dark-3);
+      border: 1px solid rgba(201,168,76,0.1);
+      padding: 2rem;
+      border-radius: 4px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .team-card:hover {
+      border-color: rgba(201,168,76,0.3);
+      transform: translateY(-2px);
+    }
+
+    .team-avatar {
+      width: 120px;
+      height: 120px;
+      margin-bottom: 1.25rem;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid rgba(201,168,76,0.3);
+      background: var(--dark-4);
+    }
+
+    .team-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      filter: grayscale(15%);
+      transition: filter 0.3s;
+    }
+
+    .team-card:hover .team-avatar img {
+      filter: grayscale(0%);
+    }
+
+    .team-name {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .team-specialty {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .team-days {
+      display: inline-block;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.2);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.75rem;
+      border-radius: 2px;
+      text-transform: uppercase;
+    }
+
+    /* INFO BAR */
+    .info-bar {
+      background: var(--dark-3);
+      border-top: 1px solid rgba(201,168,76,0.1);
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+      padding: 3rem 1.5rem;
+    }
+
+    .info-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+    }
+
+    .info-item { }
+
+    .info-item-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .info-item-value {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* GALLERY */
+    .gallery-section {
+      padding: 6rem 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 8px;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+      background: var(--dark-3);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease, opacity 0.3s;
+      opacity: 0.85;
+      filter: grayscale(20%);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.04);
+      opacity: 1;
+      filter: grayscale(0%);
+    }
+
+    .gallery-item.tall { grid-row: span 2; }
+    .gallery-item.tall img { height: 100%; min-height: 400px; }
+    .gallery-item:not(.tall) img { height: 220px; }
+
+    /* Gold border accent on hover */
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 0px solid var(--gold);
+      transition: border-width 0.2s;
+      pointer-events: none;
+    }
+
+    .gallery-item:hover::after { border-width: 2px; }
+
+    @media (max-width: 640px) {
+      .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .gallery-item.tall { grid-row: span 1; }
+      .gallery-item.tall img, .gallery-item:not(.tall) img { height: 160px; }
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    footer span { color: var(--gold); opacity: 0.7; }
+
+    /* SECTION DIVIDER */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,168,76,0.2), transparent);
+    }
+
+    /* WAVE VISUALIZER */
+    #wave-canvas {
+      display: none;
+      margin: 1.5rem auto 0;
+      width: 200px;
+      height: 40px;
+    }
+
+    #wave-canvas.visible { display: block; }
+
+    /* MOBILE */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero h1 { font-size: 3.5rem; }
+      .info-inner { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">نور · Noor</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto">
+      <source src="/bg.mp4" type="video/mp4" />
+    </video>
+    <div class="hero-overlay"></div>
+    <p class="hero-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+    <h1>Noor<br/><span>Barbers</span></h1>
+    <p class="hero-tagline">East London · Est. 2019 · Halal</p>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">
+      Premium cuts in a clean, respectful environment.
+      No music, no rush — just craft. Whitechapel's finest.
+    </p>
+
+    <div class="pulse-wrapper" id="pulseWrapper">
+      <div class="pulse-ring"></div>
+      <div class="pulse-ring"></div>
+      <div class="mic-icon">
+        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" y1="19" x2="12" y2="23"/>
+          <line x1="8" y1="23" x2="16" y2="23"/>
+        </svg>
+      </div>
+    </div>
+
+    <button class="call-btn" id="callBtn" onclick="toggleCall()">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.07 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3 2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span id="callBtnText">Speak to Aisha</span>
+    </button>
+
+    <canvas id="wave-canvas"></canvas>
+    <p id="call-status">Our AI receptionist · Available 24/7</p>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- SERVICES -->
+  <section class="section" id="services">
+    <p class="section-label">What we offer</p>
+    <h2 class="section-title">Services &<br/>Pricing</h2>
+    <div class="services-grid">
+      <div class="service-item">
+        <span class="service-name">Haircut</span>
+        <span class="service-price">£18</span>
+      </div>
+      <div class="service-item">
+        <span class="service-name">Skin Fade</span>
+        <span class="service-price">£22</span>
+      </div>
+      <div class="service-item">
+        <span class="service-name">Beard Trim & Shape</span>
+        <span class="service-price">£12</span>
+      </div>
+      <div class="service-item">
+        <span class="service-name">Haircut + Beard</span>
+        <span class="service-price">£28</span>
+      </div>
+      <div class="service-item">
+        <span class="service-name">Kids Cut (under 12)</span>
+        <span class="service-price">£14</span>
+      </div>
+      <div class="service-item">
+        <span class="service-name">Hot Towel Shave</span>
+        <span class="service-price">£20</span>
+      </div>
+      <div class="service-item">
+        <span class="service-name">Shape Up / Lineup</span>
+        <span class="service-price">£10</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TEAM -->
+  <section class="section" id="team">
+    <p class="section-label">The brothers</p>
+    <h2 class="section-title">Meet<br/>The Team</h2>
+    <div class="team-grid">
+
+      <!-- Hassan -->
+      <div class="team-card">
+        <div class="team-avatar">
+          <img
+            src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300&h=300&fit=crop&crop=face"
+            alt="Br. Hassan"
+          />
+        </div>
+        <div class="team-name">Br. Hassan</div>
+        <div class="team-specialty">Senior barber · Skin fades · Afro-textured hair</div>
+        <span class="team-days">Mon – Sat</span>
+      </div>
+
+      <!-- Yusuf -->
+      <div class="team-card">
+        <div class="team-avatar">
+          <img
+            src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?w=300&h=300&fit=crop&crop=face"
+            alt="Br. Yusuf"
+          />
+        </div>
+        <div class="team-name">Br. Yusuf</div>
+        <div class="team-specialty">Beard shaping · Traditional cuts · Tapers</div>
+        <span class="team-days">Tue – Sat</span>
+      </div>
+
+      <!-- Zain -->
+      <div class="team-card">
+        <div class="team-avatar">
+          <img
+            src="https://images.unsplash.com/photo-1542178243-bc20204b769f?w=300&h=300&fit=crop&crop=face"
+            alt="Br. Zain"
+          />
+        </div>
+        <div class="team-name">Br. Zain</div>
+        <div class="team-specialty">Kids cuts · Classic styles · Scissor cuts</div>
+        <span class="team-days">Wed – Sat</span>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- GALLERY -->
+  <section class="gallery-section">
+    <p class="section-label">The shop</p>
+    <h2 class="section-title" style="margin-bottom:2rem;">Inside<br/>Noor Barbers</h2>
+    <div class="gallery-grid">
+      <!-- Large left image -->
+      <div class="gallery-item tall">
+        <img
+          src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&q=85&fit=crop&crop=center"
+          alt="Noor Barbers interior"
+          loading="lazy"
+        />
+      </div>
+      <!-- Top middle -->
+      <div class="gallery-item">
+        <img
+          src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=500&q=85&fit=crop&crop=top"
+          alt="Barber at work"
+          loading="lazy"
+        />
+      </div>
+      <!-- Top right -->
+      <div class="gallery-item">
+        <img
+          src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=500&q=85&fit=crop&crop=center"
+          alt="Fresh fade"
+          loading="lazy"
+        />
+      </div>
+      <!-- Bottom middle -->
+      <div class="gallery-item">
+        <img
+          src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=500&q=85&fit=crop&crop=center"
+          alt="Haircut detail"
+          loading="lazy"
+        />
+      </div>
+      <!-- Bottom right -->
+      <div class="gallery-item">
+        <img
+          src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=500&q=85&fit=crop&crop=center"
+          alt="Barber tools"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- INFO BAR -->
+  <div class="info-bar" id="visit">
+    <div class="info-inner">
+      <div class="info-item">
+        <div class="info-item-label">Location</div>
+        <div class="info-item-value">78 Whitechapel Road<br/>London E1 1JQ</div>
+      </div>
+      <div class="info-item">
+        <div class="info-item-label">Hours</div>
+        <div class="info-item-value">Mon–Sat: 9am – 7pm<br/>Friday: Closed 12:30–2pm (Jumu'ah)<br/>Sunday: Closed</div>
+      </div>
+      <div class="info-item">
+        <div class="info-item-label">Halal Environment</div>
+        <div class="info-item-value">No music · Male barbers only<br/>Wudhu facilities available</div>
+      </div>
+      <div class="info-item">
+        <div class="info-item-label">Book</div>
+        <div class="info-item-value">Walk-ins welcome<br/>Call Aisha to reserve a slot</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 Noor Barbers · Whitechapel, London · <span>بِسْمِ اللَّهِ</span></p>
+  </footer>
+
+  <!-- VAPI WEB SDK -->
+  <script type="module">
+    import Vapi from 'https://esm.sh/@vapi-ai/web@2.5.2';
+
+    const VAPI_PUBLIC_KEY = "bb055d4b-ae8d-47c4-aa6c-1c80365401fc";
+    const ASSISTANT_ID = "b27d42b6-9537-4111-b733-d2000f99f0b4";
+
+    let vapi = null;
+    let isCallActive = false;
+    let animFrame = null;
+
+    // Expose toggleCall to global scope for onclick
+    window.toggleCall = toggleCall;
+
+    function initVapi() {
+      vapi = new Vapi(VAPI_PUBLIC_KEY);
+
+      vapi.on('call-start', () => {
+        isCallActive = true;
+        document.getElementById('callBtn').classList.add('active');
+        document.getElementById('callBtnText').textContent = 'End Call';
+        document.getElementById('call-status').textContent = 'Connected to Aisha...';
+        document.getElementById('call-status').classList.add('active');
+        document.getElementById('wave-canvas').classList.add('visible');
+        startWave();
+      });
+
+      vapi.on('call-end', () => {
+        isCallActive = false;
+        document.getElementById('callBtn').classList.remove('active');
+        document.getElementById('callBtnText').textContent = 'Speak to Aisha';
+        document.getElementById('call-status').textContent = 'Our AI receptionist · Available 24/7';
+        document.getElementById('call-status').classList.remove('active');
+        document.getElementById('wave-canvas').classList.remove('visible');
+        stopWave();
+      });
+
+      vapi.on('error', (e) => {
+        console.error('Vapi error:', e);
+        document.getElementById('call-status').textContent = 'Connection error — please try again';
+        isCallActive = false;
+        document.getElementById('callBtn').classList.remove('active');
+        document.getElementById('callBtnText').textContent = 'Speak to Aisha';
+      });
+    }
+
+    async function toggleCall() {
+      if (!vapi) initVapi();
+
+      if (isCallActive) {
+        vapi.stop();
+      } else {
+        document.getElementById('call-status').textContent = 'Connecting...';
+        try {
+          await vapi.start(ASSISTANT_ID);
+        } catch (e) {
+          document.getElementById('call-status').textContent = 'Could not connect — check mic permissions';
+          console.error(e);
+        }
+      }
+    }
+
+    // Simple wave visualizer
+    function startWave() {
+      const canvas = document.getElementById('wave-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = 200;
+      canvas.height = 40;
+
+      let t = 0;
+      function draw() {
+        ctx.clearRect(0, 0, 200, 40);
+        ctx.beginPath();
+        ctx.strokeStyle = '#C9A84C';
+        ctx.lineWidth = 2;
+        for (let x = 0; x < 200; x++) {
+          const y = 20 + Math.sin((x * 0.05) + t) * 8 * Math.sin(t * 0.5 + x * 0.02);
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        t += 0.08;
+        animFrame = requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    function stopWave() {
+      if (animFrame) cancelAnimationFrame(animFrame);
+      const canvas = document.getElementById('wave-canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, 200, 40);
+    }
+  </script>
+
+</body>
+</html>

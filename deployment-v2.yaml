@@ -1,0 +1,88 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: noor-html
+data:
+  index.html: |
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="UTF-8">
+      <title>Noor Barbers – Whitechapel, London</title>
+      <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 50px auto; padding: 20px; }
+        h1 { color: #C9A84C; }
+      </style>
+    </head>
+    <body>
+      <h1>Noor Barbers</h1>
+      <p>Premium Muslim barbers in Whitechapel, East London.</p>
+      <p>Site migrated to k3s.</p>
+    </body>
+    </html>
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: noor
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: noor
+  template:
+    metadata:
+      labels:
+        app: noor
+    spec:
+      containers:
+      - name: noor
+        image: nginx:alpine
+        ports:
+        - containerPort: 80
+        volumeMounts:
+        - name: html
+          mountPath: /usr/share/nginx/html
+        resources:
+          requests:
+            memory: "32Mi"
+            cpu: "50m"
+          limits:
+            memory: "128Mi"
+            cpu: "200m"
+      volumes:
+      - name: html
+        configMap:
+          name: noor-html
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: noor
+  namespace: default
+spec:
+  selector:
+    app: noor
+  ports:
+  - port: 80
+    targetPort: 80
+  type: ClusterIP
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: noor
+  namespace: default
+spec:
+  rules:
+  - host: noor.devtek.uk
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: noor
+            port:
+              number: 80

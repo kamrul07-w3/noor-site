@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: noor
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: noor
+  template:
+    metadata:
+      labels:
+        app: noor
+    spec:
+      containers:
+      - name: noor
+        image: noor:full
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "50m"
+          limits:
+            memory: "256Mi"
+            cpu: "200m"
